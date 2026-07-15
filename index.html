@@ -1,0 +1,990 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GASTROSALGADO · Panel clínico</title>
+<script>
+if (location.protocol === 'file:') {
+  document.documentElement.innerHTML = '<body style="font:18px Arial,sans-serif;padding:36px;color:#17304a;background:#edf3f7"><h2>Abriendo GASTROSALGADO correctamente…</h2><p>Esta aplicación no debe abrirse como archivo. Se abrirá desde el servidor local.</p><p><a href="http://127.0.0.1:8080/" style="font-weight:700;color:#0b7de3">Abrir panel clínico</a></p></body>';
+  location.replace('http://127.0.0.1:8080/');
+}
+</script>
+<style>
+:root{--pink:#f8c8ec;--rose:#e85595;--blue:#0b7de3;--ink:#17304a;--line:#b8c3ce;--cyan:#b7eef1}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:#edf3f7;color:var(--ink);font:15px Arial,system-ui,sans-serif}.shell{display:grid;grid-template-columns:245px 1fr;min-height:100vh}.rail{background:#102a42;color:#d9e8f5;padding:22px}.brand{font-size:22px;font-weight:800;color:#fff}.brand small{display:block;color:#9fc1df;font-size:12px;margin-top:4px}.doctor{margin:18px 0;padding:12px;border:1px solid #31536f;border-radius:10px;background:#173a58;font-size:13px}.inst{display:grid;gap:8px}.inst button,.module button,.bottom button,.actions button,.editTools button{border:1px solid #8ea0ad;background:#f5f7f9;color:#b20a48;font-weight:800;box-shadow:2px 3px 0 #88929a;padding:10px;border-radius:2px;cursor:pointer;text-transform:uppercase}.inst button.active{background:#1f83e9;color:#fff}.main{padding:18px}.window{border:1px solid #9aa7b2;background:white;box-shadow:0 8px 30px #0001;max-width:1280px;margin:auto}.titlebar{display:flex;justify-content:space-between;align-items:center;padding:9px 14px;border-bottom:1px solid #cbd3da;background:#fafafa}.titlebar b{letter-spacing:.02em}.menu{display:flex;gap:24px;color:#364b5e;font-size:14px}.access{display:grid;grid-template-columns:430px 1fr 245px;min-height:575px;background:var(--pink);position:relative;overflow:hidden}.access:before{content:"";position:absolute;right:80px;bottom:-80px;width:520px;height:420px;border:22px solid #fff6;border-radius:45% 38% 55% 40%;transform:rotate(-10deg)}.module,.rightbar{position:relative;z-index:1;padding:32px 24px;display:grid;align-content:start;gap:10px}.module{grid-template-columns:1fr 1fr}.module .wide{grid-column:1/-1}.module h2{grid-column:1/-1;margin:0 0 12px;color:#b00051;font-size:25px}.module button{min-height:55px;font-size:18px;color:#c0188c}.module button.primary{color:#c0188c}.module button.danger{color:#b60000}.rightbar button{min-height:46px;color:#d02a93}.workspace{position:relative;z-index:1;background:#fff;border-left:1px solid #aab5bd;border-right:1px solid #aab5bd;display:grid;grid-template-rows:auto auto 1fr auto}.patient{padding:18px 18px 10px;background:#f7fbff;border-bottom:1px solid #d7e1ea}.patient h2{display:inline-block;background:var(--blue);color:white;margin:0 0 12px;padding:5px 18px;font-size:22px}.patientGrid{display:grid;grid-template-columns:90px 1fr 90px 1fr 70px 90px;gap:8px 10px;align-items:center}.label{font-weight:bold;color:#6b7f90;text-align:right}.field,.editInput,.editSelect,.editArea{border:1px solid #c7d1da;background:white;min-height:29px;padding:5px 7px;font:inherit;width:100%}.shortField{max-width:95px}.historyField{max-width:90px}.editArea{resize:both;min-height:74px;line-height:1.35}.reportArea{min-height:270px}.diagnosisArea{min-height:86px;font-weight:800;text-align:center}.codesArea{min-height:105px}.editableHint{outline:2px dashed #f2bc45;background:#fffdf4}.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px 18px;border-bottom:1px solid #d7e1ea}.actions button{color:#d01818;box-shadow:none}.examList{padding:12px 18px;overflow:auto}.search{display:flex;gap:8px;margin-bottom:10px}.search input{flex:1;border:1px solid #b9c5cf;padding:9px;font:inherit}.search button{background:#1477d4;color:#fff;border:0;border-radius:5px;padding:0 14px;font-weight:700}.rows{border:1px solid #ccd6df;max-height:150px;overflow:auto}.row{display:grid;grid-template-columns:105px 1fr 90px;gap:8px;padding:8px;border-bottom:1px solid #edf1f5;cursor:pointer}.row:hover,.row.active{background:#d9efff}.form{display:grid;grid-template-columns:1fr 300px;gap:14px;padding:18px;overflow:auto}.reportHeader{text-align:center;border-bottom:2px solid #25384c;margin-bottom:12px;padding-bottom:8px}.reportHeader h2{margin:0;font-family:Georgia,serif}.reportHeader div{font-size:13px}.report h2{text-align:center;margin:18px 0 12px;font-family:Georgia,serif}.report p{white-space:pre-wrap;line-height:1.35}.lineGrid{display:grid;grid-template-columns:120px 1fr;gap:8px;align-items:center;margin:7px 0}.lineGrid .label{text-align:left;color:#20384f}.codebox{border:1px solid #8c969f;padding:10px;margin-top:14px}.photos{display:grid;gap:8px;align-content:start}.photo{position:relative;border:1px solid #81909d;min-height:110px;background:#111;display:grid;place-items:center;overflow:hidden}.photo img{width:100%;height:100%;object-fit:cover}.badge{position:absolute;left:10px;top:8px;background:#f4e600;color:red;font-weight:900;font-size:28px;padding:0 7px;text-shadow:1px 1px #0049ff}.bottom{display:grid;grid-template-columns:78px 145px 70px 110px 125px 125px;gap:16px;align-items:center;padding:14px 18px;background:var(--cyan);border-top:1px solid #93cbd0}.bottom button{color:#d01818;box-shadow:none}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:12px 18px;background:#f4f9fc;border-bottom:1px solid #d7e1ea}.stat{background:white;border:1px solid #d6e0e8;border-radius:8px;padding:10px}.stat span{display:block;color:#60758a;font-size:12px}.stat b{font-size:23px}.editTools{display:flex;gap:8px;flex-wrap:wrap;padding:10px 18px;background:#fff8df;border-bottom:1px solid #f1d986}.editTools button{box-shadow:none;color:#9b164e;padding:7px 10px;font-size:12px}.note{padding:10px 18px;color:#4d6478;background:#fff8df;border-top:1px solid #f1d986;font-size:13px}@media(max-width:950px){.shell{grid-template-columns:1fr}.rail{display:none}.access{grid-template-columns:1fr}.module{grid-template-columns:1fr}.rightbar{display:none}.form{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.patientGrid{grid-template-columns:90px 1fr}}
+.form{grid-template-columns:minmax(0,1fr) var(--photoCol,230px);grid-template-rows:auto minmax(0,1fr);width:794px;height:1123px;max-height:1123px;margin:18px auto;background:white;box-shadow:0 8px 35px #0002;overflow:hidden;align-content:start;padding:0 44px 22px 44px;column-gap:12px;row-gap:0}
+.formPatient{background:#f7fbff;border:1px solid #d7e1ea;padding:10px;margin:10px 0}
+.photoTools{background:#f7fbff;border:1px solid #d7e1ea;padding:8px;margin:0 0 8px 0}
+.photoTools input{width:100%}
+.photo{height:var(--photoH,155px);min-height:80px;resize:both}
+.designBox{overflow:visible}
+.designActive .layoutEditable{resize:both;overflow:auto;outline:2px dashed #f2bc45;background:#fffdf4;cursor:move}
+.report{background:white;min-height:0;height:100%;padding:14px 0 0 0;border:0;box-shadow:none;font-family:"Times New Roman",Georgia,serif;color:#171717;overflow:hidden;display:flex;flex-direction:column}
+.reportHeader{grid-column:1/-1;display:grid;grid-template-columns:240px minmax(0,1fr);gap:28px;align-items:start;text-align:left;border:0;box-shadow:none;margin:0;padding:30px 0 34px 0;position:relative;width:100%;background:white;z-index:1;font-family:"Times New Roman",Georgia,serif;min-height:155px}
+.reportHeader:after{content:"";position:absolute;left:0;right:0;bottom:18px;height:15px;background:linear-gradient(100deg,#033f73 0%,#0a679f 44%,#d9edf6 92%);border-radius:0 0 55% 0}
+.logoBlock{display:grid;place-items:center;text-align:center;color:#123b61;font-weight:800;line-height:1.05}
+.logoCircle{width:78px;height:78px;border-radius:50%;background:#0b4777;border:5px solid #d6e8f3;box-shadow:0 0 0 2px #0b4777 inset;margin-bottom:8px;display:grid;place-items:center;color:white}
+.logoIcon{width:58px;height:58px;display:block}
+.doctorBlock{border-left:5px solid #0a679f;padding-left:22px;color:#173b5f;min-width:0;padding-top:4px}
+.reportHeader .doctorName{font-family:"Brush Script MT","Snell Roundhand",cursive;font-size:18pt!important;font-weight:800;color:#253755;white-space:nowrap;line-height:1.2}
+.doctorTitle{font:800 23px Arial,sans-serif;letter-spacing:.04em;color:#0d5386}
+.doctorSub{font:700 15px Arial,sans-serif;color:#2a4058}
+.doctorServices{font:13px Arial,sans-serif;color:#3b4b5d;margin-top:3px;white-space:normal}
+.formPatient{font-family:"Times New Roman",Georgia,serif;background:white;border:0;padding:0;margin:0 0 6px 0}
+.formPatient .patientGrid{grid-template-columns:110px 1fr 95px 1fr 70px 70px;gap:8px 10px}
+.formPatient .label,.lineGrid .label{font-weight:800;color:#222;text-transform:none}
+.formPatient .editInput,.lineGrid .editInput,.lineGrid .editSelect,.lineGrid .editArea{border:0;background:transparent;border-bottom:1px solid transparent;padding:2px 4px}
+.reportArea,.diagnosisArea,.codesArea{border:0!important;background:white!important}
+.reportArea{font-family:"Times New Roman",Georgia,serif;font-size:11pt;min-height:185px;line-height:1.18}
+.diagnosisArea{font-family:"Times New Roman",Georgia,serif;font-size:17px;text-align:left;text-transform:uppercase}
+.codesArea{font-family:"Times New Roman",Georgia,serif;font-size:14px;border:1px solid #bbb!important;min-height:72px}
+.codesArea{font-size:9pt!important}
+.templatePanel{display:none;position:fixed;inset:42px;background:#ffffff;z-index:20;border:2px solid #244967;box-shadow:0 15px 60px #0005;padding:18px;grid-template-columns:310px 1fr;gap:14px;font-family:Arial,sans-serif}
+.templatePanel.open{display:grid}
+.templateList{border:1px solid #b8c3ce;overflow:auto;max-height:72vh;background:#f8fbfd}
+.templateRow{padding:9px;border-bottom:1px solid #e4eaf0;cursor:pointer;font-size:13px}
+.templateRow:hover,.templateRow.active{background:#dff0ff}
+.templateForm{display:grid;grid-template-rows:auto auto 1fr auto;gap:10px}
+.templateForm input,.templateForm textarea{border:1px solid #b8c3ce;padding:8px;font:14px Arial,sans-serif;width:100%}
+.templateForm textarea{resize:both;min-height:420px}
+.templateActions{display:flex;gap:8px;flex-wrap:wrap}
+.templateActions button{border:1px solid #8ea0ad;background:#f5f7f9;color:#b20a48;font-weight:800;padding:9px;cursor:pointer}
+.comboWrap{display:grid;grid-template-columns:1fr auto auto;gap:6px;align-items:center}
+.comboBtn{border:1px solid #9aa7b2;background:#f5f7f9;color:#9b164e;font-weight:800;min-width:30px;cursor:pointer}
+.printPreviewPanel{display:none;position:fixed;inset:20px;background:#e8edf2;z-index:25;overflow:auto;padding:20px}
+.comboEditorPanel{display:none;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:30;background:#fff;border:2px solid #244967;box-shadow:0 12px 50px #0005;padding:16px;width:420px;font-family:Arial,sans-serif}
+.comboEditorPanel.open{display:block}
+.comboEditorPanel input{width:100%;padding:9px;border:1px solid #b8c3ce;margin:8px 0;font:14px Arial,sans-serif}
+.comboEditorPanel button{border:1px solid #8ea0ad;background:#f5f7f9;color:#9b164e;font-weight:800;padding:8px;margin-right:6px;cursor:pointer}
+.printPreviewPanel.open{display:block}
+.previewToolbar{position:sticky;top:0;background:#fff;border:1px solid #cbd3da;padding:10px;display:flex;gap:8px;z-index:2}
+.previewToolbar button{border:1px solid #8ea0ad;background:#f5f7f9;color:#9b164e;font-weight:800;padding:8px;cursor:pointer}
+.a4Preview{width:794px;height:1123px;max-height:1123px;margin:18px auto;background:white;box-shadow:0 8px 35px #0003;padding:0;overflow:hidden;position:relative}
+.a4Preview:after{content:"A4";position:absolute;right:8px;bottom:6px;color:#9aa7b2;font:11px Arial,sans-serif}
+.a4Preview .designBox{outline:0!important;background:transparent!important;cursor:default!important}
+.a4Preview .comboWrap{display:block}
+.a4Preview .editInput,.a4Preview .editSelect,.a4Preview .editArea,.printValue{border:0!important;background:transparent!important;display:block}
+.a4Preview .reportArea.printValue{min-height:220px;max-height:220px;overflow:hidden;white-space:pre-wrap}
+.a4Preview .diagnosisArea.printValue{min-height:36px;max-height:42px;overflow:hidden}
+.a4Preview .codesArea.printValue{min-height:38px;max-height:44px;border:1px solid #bbb!important;overflow:hidden}
+.a4Preview #observations.printValue{min-height:28px;max-height:34px;overflow:hidden}
+.formPatient .patientGrid{display:grid;grid-template-columns:60px minmax(160px,1.35fr) 46px 64px minmax(160px,1.65fr) 54px 44px 34px;gap:3px 4px;align-items:center;font-size:10pt}
+.formPatient .patientGrid .label{text-align:left;font-size:10pt}
+.formPatient .nameLabel{grid-column:1}.formPatient #fname{grid-column:2 / span 2}
+.formPatient .lastLabel{grid-column:4}.formPatient #flast{grid-column:5 / span 4}
+.formPatient .ageLabel{grid-column:1;grid-row:2}.formPatient #fage{grid-column:2;grid-row:2;max-width:46px}
+.formPatient .dateLabel{grid-column:4;grid-row:2}.formPatient #fdate{grid-column:5;grid-row:2;max-width:120px}
+.formPatient .historyLabel{grid-column:6;grid-row:2}.formPatient #fhistory{grid-column:7;grid-row:2;max-width:62px}
+.formPatient .typeLabel,.formPatient #ftype{display:none}
+.ageSuffix{grid-column:2;grid-row:2;font-size:10pt;margin-left:38px;align-self:center}
+.shortField,.historyField{max-width:none}
+.lineGrid{grid-template-columns:80px 1fr;gap:3px;margin:1px 0;align-items:start;font-size:10pt}
+.lineGrid .label{text-align:left;line-height:1.05;padding-top:1px;font-size:10pt}
+.report{min-width:0;overflow:hidden}
+.lineGrid{max-width:100%;min-width:0}
+.comboWrap{display:grid;grid-template-columns:minmax(0,1fr) 24px 24px;gap:4px;width:100%;max-width:100%;min-width:0}
+.comboBtn{display:inline-grid!important;place-items:center;min-width:24px;width:24px;height:22px;line-height:18px;padding:0}
+.editSelect{height:18px;min-height:18px;padding:0 3px;min-width:0;max-width:100%;font-size:10pt}
+.editInput{min-height:18px;padding:0 3px;font-size:10pt}
+.diagnosisArea,.codesArea,#observations{margin-left:0}
+.reportArea{min-height:180px;max-height:180px;overflow:auto}
+.postReportBlock{display:block!important;margin-top:4px;flex:0 0 auto;position:relative!important;transform:none!important;visibility:visible!important;overflow:visible!important;max-width:100%!important}
+.postReportBlock *{transform:none!important}
+.postReportBlock .lineGrid:not(:first-child){margin-top:2px}
+.postReportBlock .lineGrid{display:grid!important;grid-template-columns:82px 1fr;gap:6px;margin:2px 0;align-items:start;visibility:visible!important}
+.postReportBlock .label{text-align:left;padding-top:3px}
+.diagnosisArea{min-height:28px;max-height:34px;line-height:1.12;font-weight:800;font-size:11pt}
+.codesArea{min-height:32px;max-height:38px;line-height:1.12;font-size:9pt!important}
+#emergency{min-height:18px;height:18px}
+#observations{min-height:24px;max-height:30px;line-height:1.15}
+#requestingDoctor{font-weight:800;text-align:center;text-align-last:center}
+.requestLine .comboWrap,.requestLine span{font-weight:800;text-align:center;justify-content:center}
+#institutionHeader{display:none}
+#examTitle{margin:14px 0 8px;text-align:center;font-family:Georgia,"Times New Roman",serif;font-size:18px;letter-spacing:.03em}
+.indicationsLine{margin-bottom:8px}
+.reportDiagram{display:none!important}
+.printOnly{display:none}
+.procedureTitle{font-weight:800}
+.photos{gap:0;padding-top:4px;align-self:start}
+#photoGrid{gap:0}
+.photo{border:0;border-bottom:3px solid #111;border-radius:0;height:var(--photoH,185px);background:#000}
+.photo img{object-fit:cover}
+.photoActions{position:absolute;right:4px;top:4px;display:flex;gap:3px;z-index:2}
+.photoActions button{font:10px Arial,sans-serif;border:1px solid #8ea0ad;background:#ffffffdc;color:#9b164e;padding:2px 4px;cursor:pointer}
+.photo.empty{background:#f3f5f7;color:#506275;font:12px Arial,sans-serif;text-align:center;padding:12px}
+.photoTools{font-family:Arial,sans-serif;font-size:12px}
+.photoTools select,.photoTools button{border:1px solid #8ea0ad;background:#f5f7f9;color:#9b164e;font-weight:800;padding:4px 6px;margin:3px 0;cursor:pointer}
+.photoTools .photoSlotRow{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:5px 0 8px}
+.reportFooter{text-align:center;margin-top:auto;padding-top:8px;margin-bottom:0;font-family:"Times New Roman",Georgia,serif;font-weight:800;font-size:15px}
+.reportFooter small{display:block;font-size:13px;font-weight:700;margin-top:5px}
+.listTools{display:grid;grid-template-columns:1fr 128px 128px 145px 92px;gap:8px;margin-bottom:8px;align-items:center}
+.listTools input,.listTools select{border:1px solid #b9c5cf;padding:8px;font:inherit;background:white}
+.listTools button,.viewTabs button,.batchActions button{border:1px solid #8ea0ad;background:#f5f7f9;color:#9b164e;font-weight:800;padding:8px;cursor:pointer}
+.viewTabs{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.viewTabs button.active{background:#1477d4;color:white}
+.counterBar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;color:#41576a;font-size:13px;margin-bottom:8px}
+.procedureCounter{background:#e9f4ff;border:1px solid #bfd8ed;border-radius:8px;padding:6px 10px;font-weight:800;color:#123b61}
+.tableWrap{border:1px solid #ccd6df;max-height:230px;overflow:auto;background:white}
+.procedureTable{width:100%;border-collapse:collapse;font-size:13px}
+.procedureTable th{position:sticky;top:0;background:#eef6fd;border-bottom:1px solid #ccd6df;text-align:left;padding:7px}
+.procedureTable td{border-bottom:1px solid #edf1f5;padding:7px;vertical-align:top}
+.procedureTable tr.active,.procedureTable tr:hover{background:#d9efff}
+.procedureTable [contenteditable]{outline:1px dashed transparent}
+.procedureTable [contenteditable]:focus{outline:2px dashed #f2bc45;background:#fffdf4}
+.batchPanel{display:none;position:fixed;inset:36px;background:white;z-index:28;border:2px solid #244967;box-shadow:0 15px 60px #0005;padding:18px;overflow:auto;font-family:Arial,sans-serif}
+.batchPanel.open{display:block}
+.batchList{border:1px solid #ccd6df;max-height:60vh;overflow:auto;margin:10px 0;background:#f8fbfd}
+.batchList div{padding:7px;border-bottom:1px solid #e4eaf0}
+@media print{@page{size:A4;margin:9mm}body{background:white}.rail,.titlebar,.editTools,.bottom,.note,.photoTools,.templatePanel,.printPreviewPanel,.procedureTitle,.comboBtn,.photoActions,.photo.empty{display:none!important}.main{padding:0}.window{border:0;box-shadow:none}.form{display:grid;grid-template-columns:1fr var(--photoCol,230px);width:100%;height:auto;max-height:none;margin:0;padding:0;gap:8px;box-shadow:none;overflow:hidden}.report{border:0;box-shadow:none;min-height:auto;padding:0;transform-origin:top left;font-size:12px}.workspace{border:0}.reportArea{font-size:11px;min-height:210px}.diagnosisArea{font-size:12px;min-height:50px}.codesArea{font-size:9pt!important;min-height:54px}.editArea{overflow:hidden}.photo{height:var(--printPhotoH,150px)}.reportFooter{margin-top:12px}.formPatient{margin-bottom:6px}body.previewPrinting .shell{display:none!important}body.previewPrinting .printPreviewPanel{display:block!important;position:static;inset:auto;background:white;overflow:visible;padding:0}body.previewPrinting .previewToolbar{display:none!important}body.previewPrinting .a4Preview{box-shadow:none;margin:0;width:100%;height:auto;max-height:none;padding:0;overflow:hidden}}
+</style>
+<body>
+<div class="shell">
+  <aside class="rail">
+    <div class="brand">GASTROSALGADO<small>Centro de Gastroenterología</small></div>
+    <div class="doctor">
+      <b>Dr. Alberto Salgado Marquez</b><br>
+      Dr. Alejandro Salgado Feiloo<br>
+      Dra. Andrea Salgado Feijoo
+    </div>
+    <p>Institución activa</p>
+    <div class="inst">
+      <button class="active">MSP</button>
+      <button>IESS</button>
+      <button>ISSFA</button>
+      <button>ISSPOL</button>
+      <button>Privada</button>
+    </div>
+  </aside>
+  <main class="main">
+    <div class="window">
+      <div class="titlebar">
+        <b id="title">MENUPRINCIPAL · CONSULTORIO</b>
+        <div class="menu"><span>Historias</span><span>Procedimientos</span><span>Reportes PDF</span><span>Seguridad</span></div>
+      </div>
+      <section id="menuView" class="access">
+        <div class="module">
+          <h2>MSP MSP MSP</h2>
+          <button onclick="openPatient()">Historias</button>
+          <button onclick="openPatient()">Consultas</button>
+          <button class="primary" onclick="openExam('ENDOSCOPIA')">Gastros 6 fotos</button>
+          <button onclick="openExam('ENDOSCOPIA')">Gastros 4 fotos</button>
+          <button onclick="openExam('COLONOSCOPIA')">Colonos 6 fotos</button>
+          <button onclick="openExam('COLONOSCOPIA')">Colonos 4 fotos</button>
+          <button onclick="openExam('ERCP')">ERCP 6 fotos</button>
+          <button onclick="openExam('ERCP')">ERCP 4 fotos</button>
+          <button class="wide danger">Fundación</button>
+          <button class="wide" onclick="openExam('ECO')">Ecos</button>
+          <button class="wide">Endoscopias previo 1996</button>
+          <button class="wide" onclick="openPatient()">Exámenes</button>
+          <button class="wide">Ingresos</button>
+        </div>
+        <div></div>
+        <div class="rightbar">
+          <button>HTD</button>
+          <button>VIP formulario</button>
+          <button>Receta</button>
+          <button>Referencias</button>
+          <button>Consultas</button>
+          <button>MISS</button>
+        </div>
+      </section>
+      <section id="patientView" class="workspace" hidden>
+        <div class="stats">
+          <div class="stat"><span>Pacientes MSP</span><b id="patients">—</b></div>
+          <div class="stat"><span>Procedimientos</span><b id="procedures">—</b></div>
+          <div class="stat"><span>Fotografías</span><b id="photos">—</b></div>
+          <div class="stat"><span>Repetidos a revisar</span><b id="duplicates">—</b></div>
+        </div>
+        <div class="patient">
+          <h2>MSP</h2>
+          <div class="patientGrid">
+            <div class="label">Nombres</div><div class="field" id="pname">Seleccione un examen</div>
+            <div class="label">Historia</div><div class="field" id="phistory">—</div>
+            <div class="label">Fecha</div><div class="field" id="pdate">—</div>
+            <div class="label">Examen</div><div class="field" id="ptype">—</div>
+          </div>
+        </div>
+        <div class="actions">
+          <button onclick="alert('En la versión cloud este botón abrirá una nueva consulta para el paciente seleccionado.')">Nueva consulta</button>
+          <button onclick="openExam('ENDOSCOPIA')">Gastroscopia</button>
+          <button onclick="openExam('COLONOSCOPIA')">Colono</button>
+          <button onclick="openExam('ERCP')">ERCP</button>
+        </div>
+        <div class="examList">
+          <div class="listTools">
+            <input id="q" placeholder="Buscar por paciente, historia, fecha o diagnóstico">
+            <input id="dateFrom" type="date" title="Desde">
+            <input id="dateTo" type="date" title="Hasta">
+            <select id="sortBy" title="Ordenar por">
+              <option value="fecha">Orden: fecha</option>
+              <option value="nombre">Orden: nombre</option>
+              <option value="apellido">Orden: apellido</option>
+              <option value="numero">Orden: número</option>
+            </select>
+            <button onclick="loadProcedures()">Buscar</button>
+          </div>
+          <div class="viewTabs">
+            <button id="viewFormBtn" class="active" onclick="setListView('form')">Formulario</button>
+            <button id="viewTableBtn" onclick="setListView('table')">Tabla editable</button>
+            <button id="viewDesignBtn" onclick="setListView('design')">Diseño</button>
+            <button onclick="quickRange(1)">Último 1 mes</button>
+            <button onclick="quickRange(2)">Últimos 2 meses</button>
+            <button onclick="quickRange(3)">Últimos 3 meses</button>
+            <button onclick="openBatchPanel()">PDF por lote</button>
+          </div>
+          <div class="counterBar">
+            <span id="resultCount">0 procedimientos en la consulta actual</span>
+            <span>Puede ordenar y filtrar para entregar exámenes a la autoridad sanitaria.</span>
+          </div>
+          <div id="rows" class="rows"></div>
+          <div id="tableRows" class="tableWrap" hidden></div>
+        </div>
+        <div class="bottom">
+          <button onclick="showMenu()">Salir</button>
+          <button onclick="showMenu()">A Menu</button>
+          <button onclick="openExam('ENDOSCOPIA')">Ir a Gastro</button>
+          <button onclick="openExam('COLONOSCOPIA')">Colonos</button>
+          <button onclick="openExam('ERCP')">CPRE</button>
+        </div>
+      </section>
+      <section id="formView" class="workspace" hidden>
+        <div class="editTools">
+          <button onclick="toggleDesignMode()">Modo diseño: ajustar tamaños</button>
+          <button onclick="saveLocalCorrections()">Guardar corrección local</button>
+          <button onclick="resetLocalCorrections()">Deshacer corrección local</button>
+          <button onclick="openPatient()">Volver a lista / consulta</button>
+          <span id="procedureCounter" class="procedureCounter">Procedimiento — de —</span>
+          <span id="saveStatus" style="align-self:center;color:#6b5d20">Los cambios de esta prueba se guardan solo en este navegador.</span>
+        </div>
+        <div class="form">
+          <div class="reportHeader">
+            <div class="logoBlock">
+              <div class="logoCircle">
+                <svg class="logoIcon" viewBox="0 0 100 100" aria-label="Logo estómago y endoscopía">
+                  <path d="M43 12c15 2 24 13 24 26 0 9-5 16-13 21-7 5-12 9-12 17 0 8-6 14-14 14-9 0-16-7-16-17 0-11 7-18 15-23 6-4 10-7 10-13 0-6-4-10-10-12" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M72 13c-5 13-3 25 7 35" fill="none" stroke="#b9e6ff" stroke-width="6" stroke-linecap="round"/>
+                  <path d="M79 48c-13 4-23 13-27 27" fill="none" stroke="#b9e6ff" stroke-width="5" stroke-linecap="round"/>
+                  <circle cx="52" cy="76" r="5" fill="#fff"/>
+                </svg>
+              </div>
+              <div>CENTRO DE<br>GASTROENTEROLOGÍA<br>SALGADO</div>
+            </div>
+            <div class="doctorBlock">
+              <div class="doctorName">Dr. Alberto Salgado Marquez</div>
+              <div class="doctorTitle">GASTROENTERÓLOGO</div>
+              <div class="doctorSub">FACG - FASGE</div>
+              <div class="doctorServices">GASTROSCOPÍA · COLONOSCOPÍA · CPRE · ENDOSCOPÍA TERAPÉUTICA</div>
+            </div>
+          </div>
+          <article class="report">
+            <div class="formPatient designBox" data-layout="paciente">
+              <div class="procedureTitle"><b>PROCEDIMIENTO</b> · <button data-template-action="open" style="border:0;background:transparent;color:#318b93;font-weight:800;text-decoration:underline;cursor:pointer">PLANTILLAS</button></div>
+              <div class="patientGrid" style="margin-top:12px">
+                <div class="label nameLabel">Nombre</div><input class="editInput" id="fname">
+                <div class="label lastLabel">Apellido</div><input class="editInput" id="flast">
+                <div class="label ageLabel">Edad</div><input class="editInput shortField" id="fage">
+                <span class="ageSuffix">años</span>
+                <div class="label dateLabel">Fecha</div><input class="editInput" id="fdate">
+                <div class="label historyLabel">Historia</div><input class="editInput historyField" maxlength="5" id="fhistory">
+                <div class="label typeLabel">Tipo</div><input class="editInput" id="ftype">
+              </div>
+            </div>
+            <div class="lineGrid requestLine"><div class="label">Médico solicitante</div><div class="comboWrap"><select class="editSelect comboManaged" id="requestingDoctor">
+              <option>MSP</option><option>IESS</option><option>ISSFA</option><option>ISSPOL</option><option>Privado</option><option>Otro / agregar aquí</option>
+            </select><button class="comboBtn" onclick="addComboOption('requestingDoctor')">+</button><button class="comboBtn" onclick="removeComboOption('requestingDoctor')">−</button></div></div>
+            <div class="lineGrid"><div class="label">Equipo</div><div class="comboWrap"><select class="editSelect comboManaged" id="equipment">
+              <option>VIDEO GASTROSCOPIO OLYMPUS 180</option><option>VIDEO-GASTROSCOPIO FUJINON</option><option>FUJINON VIDEO-ENTEROSCOPIO</option><option>VIDEO-COLONOSCOPIO FUJINON</option><option>DUODENOSCOPIO</option><option>Otro / corregir aquí</option>
+            </select><button class="comboBtn" onclick="addComboOption('equipment')">+</button><button class="comboBtn" onclick="removeComboOption('equipment')">−</button></div></div>
+            <div class="lineGrid"><div class="label">Medicación / sedación</div><div class="comboWrap"><select class="editSelect comboManaged" id="medication">
+              <option>Sedacion Consciente: Spray y Midazolam</option><option>Midazolam + Fentanyl</option><option>Propofol</option><option>Anestesia asistida</option><option>Otro / corregir aquí</option>
+            </select><button class="comboBtn" onclick="addComboOption('medication')">+</button><button class="comboBtn" onclick="removeComboOption('medication')">−</button></div></div>
+            <div class="lineGrid"><div class="label">Anestesiólogo</div><div class="comboWrap"><select class="editSelect comboManaged" id="anesthesiologist">
+              <option>Dr Patricio Yaguana</option><option></option><option>Sin anestesiólogo</option><option>Otro / agregar aquí</option>
+            </select><button class="comboBtn" onclick="addComboOption('anesthesiologist')">+</button><button class="comboBtn" onclick="removeComboOption('anesthesiologist')">−</button></div></div>
+            <div class="lineGrid indicationsLine"><div class="label">Indicaciones</div><div class="comboWrap"><select class="editSelect comboManaged" id="indications">
+              <option>DISPEPSIA</option><option>POLIPECTOMIA</option><option>Ligadura de Várices Esofágicas</option><option>Hemorragia Digestiva Alta</option><option>Hemorragia Digestiva Baja</option><option>Dolor abdominal</option><option>Diarrea crónica</option><option>Anemia</option><option>Sospecha de Neoplasia</option><option>Control post-tratamiento</option><option>Tamizaje / screening</option><option>Otro / corregir aquí</option>
+            </select><button class="comboBtn" onclick="addComboOption('indications')">+</button><button class="comboBtn" onclick="removeComboOption('indications')">−</button></div></div>
+            <h2 id="examTitle">INFORME</h2>
+            <textarea class="editArea reportArea" id="reportText">Seleccione un examen de la lista.</textarea>
+            <div class="postReportBlock">
+              <div class="lineGrid"><div class="label">Diagnóstico</div><textarea class="editArea diagnosisArea" id="diagnosis"></textarea></div>
+              <div class="lineGrid"><div class="label">Biopsia</div><input class="editInput" id="biopsy"></div>
+              <div class="lineGrid"><div class="label">Códigos</div><textarea class="editArea codesArea" id="codes"></textarea></div>
+              <div class="lineGrid"><div class="label">Emergencia</div><input class="editInput shortField" id="emergency"></div>
+              <div class="lineGrid"><div class="label">Observaciones</div><textarea class="editArea" id="observations"></textarea></div>
+            </div>
+            <div class="reportFooter">
+              DR. ALBERTO SALGADO M.
+              <small>Juan Montalvo 2023 y Rocafuerte · Tel 2934155-0989790167 · Machala - El Oro - ECUADOR</small>
+            </div>
+          </article>
+          <aside class="photos designBox" data-layout="fotos">
+            <div class="photoTools">
+              <b>Fotos</b>
+              <div class="photoSlotRow">
+                <label>Cantidad</label>
+                <select id="photoSlots" onchange="setPhotoSlots(Number(this.value))">
+                  <option value="1">1 foto</option>
+                  <option value="2">2 fotos</option>
+                  <option value="3">3 fotos</option>
+                  <option value="4">4 fotos</option>
+                  <option value="5">5 fotos</option>
+                  <option value="6">6 fotos</option>
+                </select>
+              </div>
+              <label>Tamaño vertical</label>
+              <input id="photoSize" type="range" min="80" max="320" value="185" oninput="setPhotoSize(this.value)">
+              <label>Ancho columna</label>
+              <input id="photoWidth" type="range" min="160" max="430" value="230" oninput="setPhotoWidth(this.value)">
+            </div>
+            <div id="photoGrid" class="photos"></div>
+          </aside>
+        </div>
+        <div class="bottom">
+          <button onclick="openPatient()">◄►</button>
+          <button onclick="alert('La receta será una pantalla igual de rápida, conectada al paciente y al examen.')">Receta</button>
+          <button onclick="openPrintPreview()">Vista A4</button>
+          <button onclick="alert('En producción generará PDF con membrete, fotos y firma.')">PDF</button>
+          <button onclick="openExam('ERCP')">Ir a CPRE</button>
+          <button onclick="openExam('COLONOSCOPIA')">Ir a Colono</button>
+        </div>
+      </section>
+      <div class="note">Prueba local: usa datos migrados de MSP 1 en este Mac. Todavía no es nube ni tiene usuario/contraseña; esa capa se agrega al desplegar la versión segura.</div>
+    </div>
+  </main>
+</div>
+<div id="templatePanel" class="templatePanel">
+  <div>
+    <h2 style="margin-top:0">Plantillas</h2>
+    <div class="search">
+      <input id="templateSearch" placeholder="Buscar patología o procedimiento">
+      <button data-template-action="search">Buscar</button>
+    </div>
+    <div id="templateList" class="templateList"></div>
+  </div>
+  <div class="templateForm">
+    <div>
+      <label><b>Título del procedimiento</b></label>
+      <input id="templateTitle">
+    </div>
+    <div>
+      <label><b>Información completa del procedimiento</b></label>
+    </div>
+    <textarea id="templateText"></textarea>
+    <div class="templateActions">
+      <button data-template-action="replace">Reemplazar informe</button>
+      <button data-template-action="append">Agregar al informe</button>
+      <button data-template-action="diagnosis">Poner en diagnóstico</button>
+      <button data-template-action="new">Nueva plantilla</button>
+      <button data-template-action="save">Guardar plantilla</button>
+      <button data-template-action="delete">Eliminar plantilla</button>
+      <button data-template-action="close">Cerrar</button>
+    </div>
+  </div>
+</div>
+<div id="printPreviewPanel" class="printPreviewPanel">
+  <div class="previewToolbar">
+    <button onclick="printPreviewA4()">Imprimir / PDF</button>
+    <button onclick="closePrintPreview()">Cerrar vista previa</button>
+    <span style="align-self:center;color:#41576a">Vista previa A4: debe caber en una sola página.</span>
+  </div>
+  <div id="a4Preview" class="a4Preview"></div>
+</div>
+<div id="comboEditorPanel" class="comboEditorPanel">
+  <h3 id="comboEditorTitle" style="margin-top:0">Agregar opción</h3>
+  <input id="comboEditorInput" placeholder="Escriba el nuevo valor">
+  <button onclick="confirmComboAdd()">Agregar</button>
+  <button onclick="closeComboEditor()">Cancelar</button>
+</div>
+<div id="batchPanel" class="batchPanel">
+  <h2 style="margin-top:0">PDF por lote / autoridad sanitaria</h2>
+  <p id="batchSummary">Seleccione un rango de fechas o use los filtros de la consulta.</p>
+  <div class="batchActions">
+    <button onclick="openCurrentPdfFromBatch()">Vista A4 del procedimiento activo</button>
+    <button onclick="printCurrentBatchList()">Imprimir listado filtrado</button>
+    <button onclick="closeBatchPanel()">Cerrar</button>
+  </div>
+  <div id="batchList" class="batchList"></div>
+  <p style="color:#51687c">En la versión en nube este panel generará PDFs individuales y un archivo por lote, con los mismos filtros de fecha, institución y tipo de examen.</p>
+</div>
+<script>
+let currentType='';
+let currentProcedureId='';
+let designMode=false;
+let dragState=null;
+let currentTemplates=[];
+let comboEditorTarget='';
+let currentPhotos=[];
+let currentPhotoSlots=4;
+let currentRows=[];
+let currentProcedureIndex=-1;
+let currentListView='form';
+let selectedTemplateIndex=-1;
+const DEFAULT_EQUIPMENT='VIDEO GASTROSCOPIO OLYMPUS 180';
+const DEFAULT_ANESTHESIOLOGIST='Dr Patricio Yaguana';
+const DEFAULT_INDICATION='DISPEPSIA';
+const $=s=>document.querySelector(s);
+function show(id){['menuView','patientView','formView'].forEach(x=>$('#'+x).hidden=x!==id)}
+function showMenu(){document.title='GASTROSALGADO · Panel clínico';$('#title').textContent='MENUPRINCIPAL · CONSULTORIO';show('menuView')}
+function openPatient(){currentType='';$('#title').textContent='HISTORIAS CLÍNICAS · CONSULTORIO';show('patientView');loadProcedures()}
+function openExam(type){currentType=type;$('#title').textContent=(type==='ERCP'?'CPRE':type)+' 4/6 FOTOS · CONSULTORIO';show('patientView');loadProcedures()}
+async function dashboard(){let d=await fetch('/api/dashboard').then(r=>r.json());Object.keys(d).forEach(k=>$('#'+k).textContent=d[k].toLocaleString('es-EC'))}
+async function loadProcedures(){
+  let q=$('#q')?.value||'';
+  let params=new URLSearchParams({
+    tipo:currentType||'',
+    q:q,
+    dateFrom:$('#dateFrom')?.value||'',
+    dateTo:$('#dateTo')?.value||'',
+    sort:$('#sortBy')?.value||'fecha'
+  });
+  let data=await fetch('/api/procedures?'+params.toString()).then(r=>r.json());
+  currentRows=Array.isArray(data)?data:(data.rows||[]);
+  let total=Array.isArray(data)?currentRows.length:(data.total||currentRows.length);
+  $('#resultCount').textContent=`${total} procedimiento${total===1?'':'s'} en la consulta actual`;
+  renderProcedureViews();
+  if(currentRows[0]) loadProcedure(currentRows[0].id);
+  else updateProcedureCounter(null);
+}
+function renderProcedureViews(){
+  $('#rows').innerHTML=currentRows.map((x,i)=>`<div class="row ${x.id===currentProcedureId?'active':''}" onclick="loadProcedure('${x.id}')"><span>${(x.date||'').slice(0,10)||'Sin fecha'}</span><b>${escapeHtml(x.patient||'Sin paciente')}</b><span>N° ${escapeHtml(x.procedureNumber||'—')} · ${x.type||''} · ${x.photoCount||0} fotos</span></div>`).join('')||'<div class="row">No hay resultados</div>';
+  $('#tableRows').innerHTML=`<table class="procedureTable"><thead><tr><th>N°</th><th>Fecha</th><th>Nombre</th><th>Apellido</th><th>Historia</th><th>Tipo</th><th>Diagnóstico</th><th>Fotos</th></tr></thead><tbody>${
+    currentRows.map((x,i)=>`<tr class="${x.id===currentProcedureId?'active':''}" data-id="${x.id}">
+      <td onclick="loadProcedure('${x.id}')">${escapeHtml(x.procedureNumber||String(i+1))}</td>
+      <td contenteditable="true" data-field="date">${escapeHtml((x.date||'').slice(0,10))}</td>
+      <td contenteditable="true" data-field="firstName">${escapeHtml(x.firstName||'')}</td>
+      <td contenteditable="true" data-field="lastName">${escapeHtml(x.lastName||'')}</td>
+      <td contenteditable="true" data-field="history">${escapeHtml(x.history||'')}</td>
+      <td contenteditable="true" data-field="type">${escapeHtml(x.type||'')}</td>
+      <td contenteditable="true" data-field="diagnosis">${escapeHtml(x.diagnosis||'')}</td>
+      <td onclick="loadProcedure('${x.id}')">${x.photoCount||0}</td>
+    </tr>`).join('')
+  }</tbody></table>`;
+  $('#rows').hidden=currentListView!=='form';
+  $('#tableRows').hidden=currentListView==='form';
+}
+async function loadProcedure(id){
+  let x=await fetch('/api/procedure?id='+encodeURIComponent(id)).then(r=>r.json());
+  currentProcedureId=id;
+  currentProcedureIndex=currentRows.findIndex(r=>r.id===id);
+  x={...x,...loadLocalCorrections(id)};
+  if(currentProcedureIndex>=0){
+    currentRows[currentProcedureIndex]={...currentRows[currentProcedureIndex],...x};
+    renderProcedureViews();
+  }
+  updateProcedureCounter(x);
+  $('#pname').textContent=x.patient||((x.firstName||'')+' '+(x.lastName||'')).trim()||'Sin paciente';
+  $('#fname').value=x.firstName||x.patient||'';
+  $('#flast').value=x.lastName||'';
+  $('#fage').value=x.age||'';
+  $('#phistory').textContent=x.history||'—';
+  $('#fhistory').value=x.history||'';
+  $('#pdate').textContent=$('#fdate').textContent=(x.date||'').slice(0,10)||'—';
+  $('#fdate').value=(x.date||'').slice(0,10)||'';
+  $('#ptype').textContent=x.type||'—';
+  $('#ftype').value=x.type||'';
+  $('#examTitle').textContent=(x.type==='COLONOSCOPIA'?'INFORME DE COLONOSCOPIA':x.type==='ERCP'?'INFORME DE CPRE':'INFORME DE GASTROSCOPIA');
+  setControlValue($('#requestingDoctor'),x.requestingDoctor||'MSP');
+  setControlValue($('#equipment'),defaultEquipmentValue(x.equipment));
+  setControlValue($('#medication'),x.medication||'Sedacion Consciente: Spray y Midazolam');
+  setControlValue($('#anesthesiologist'),x.anesthesiologist||DEFAULT_ANESTHESIOLOGIST);
+  $('#reportText').value=x.report||'—';
+  $('#reportText').scrollTop=0;
+  $('#diagnosis').value=x.diagnosis||'—';
+  $('#biopsy').value=x.biopsy||'—';
+  $('#codes').value=x.codes||'';
+  setControlValue($('#indications'),x.indications||DEFAULT_INDICATION);
+  $('#emergency').value=x.emergency||'No';
+  $('#observations').value=x.observations||'Atentamente';
+  ['diagnosis','codes','observations'].forEach(id=>{let el=$('#'+id); if(el) el.scrollTop=0;});
+  currentPhotos=loadLocalPhotos(id,(x.photos||[]).slice(0,6));
+  renderPhotos();
+  markDesignItems();
+  applyDesignLayout();
+  show('formView');
+}
+function updateProcedureCounter(x){
+  let total=currentRows.length || (x?.filteredTotal||0);
+  let idx=currentProcedureIndex>=0 ? currentProcedureIndex+1 : (x?.filteredIndex||0);
+  let number=x?.procedureNumber||'—';
+  let text=idx&&total ? `Procedimiento activo: ${idx} de ${total} · N° ${number}` : 'Procedimiento — de —';
+  if($('#procedureCounter')) $('#procedureCounter').textContent=text;
+}
+function setListView(view){
+  currentListView=view;
+  $('#viewFormBtn')?.classList.toggle('active',view==='form');
+  $('#viewTableBtn')?.classList.toggle('active',view==='table');
+  $('#viewDesignBtn')?.classList.toggle('active',view==='design');
+  if(view==='design'){
+    $('#rows').hidden=true;
+    $('#tableRows').hidden=false;
+    $('#tableRows').innerHTML='<div style="padding:14px">Modo diseño: abra un procedimiento y pulse “Modo diseño: ajustar tamaños”. Allí puede mover o redimensionar campos y fotos. En esta vista de consulta puede corregir datos de la tabla antes de abrir el formulario.</div>'+($('#tableRows').innerHTML||'');
+  }else renderProcedureViews();
+}
+function quickRange(months){
+  let end=new Date();
+  let start=new Date();
+  start.setMonth(start.getMonth()-months);
+  $('#dateTo').value=end.toISOString().slice(0,10);
+  $('#dateFrom').value=start.toISOString().slice(0,10);
+  loadProcedures();
+}
+function escapeHtml(s){
+  return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function setControlValue(el,value){
+  if(!el) return;
+  let found=[...el.options].some(o=>o.value===value);
+  if(!found && value) el.add(new Option(value,value,true,true));
+  el.value=value||'';
+}
+function defaultEquipmentValue(value){
+  if(!value || value==='VIDEO-GASTROSCOPIO FUJINON') return DEFAULT_EQUIPMENT;
+  return value;
+}
+function collectCorrections(){
+  return {
+    firstName:$('#fname').value,lastName:$('#flast').value,age:$('#fage').value,history:$('#fhistory').value,
+    date:$('#fdate').value,type:$('#ftype').value,requestingDoctor:$('#requestingDoctor').value,
+    equipment:$('#equipment').value,medication:$('#medication').value,anesthesiologist:$('#anesthesiologist').value,
+    report:$('#reportText').value,diagnosis:$('#diagnosis').value,biopsy:$('#biopsy').value,
+    codes:$('#codes').value,indications:$('#indications').value,emergency:$('#emergency').value,
+    observations:$('#observations').value
+  };
+}
+function photoStorageKey(){
+  return 'gs-photos-'+currentProcedureId;
+}
+function photoSlotsKey(id=currentProcedureId){
+  return 'gs-photo-slots-'+id;
+}
+function loadLocalPhotos(id,basePhotos){
+  try{
+    let saved=JSON.parse(localStorage.getItem('gs-photos-'+id)||'null');
+    if(saved) return normalizePhotoSlots(saved,loadPhotoSlots(id,saved.length||basePhotos.length||4));
+  }catch(e){}
+  return normalizePhotoSlots(basePhotos.map(p=>({url:p.url,order:p.order,mime:p.mime})),loadPhotoSlots(id,basePhotos.length||4));
+}
+function loadPhotoSlots(id,fallback=4){
+  let saved=Number(localStorage.getItem('gs-photo-slots-'+id)||0);
+  let value=saved || fallback || 4;
+  return Math.max(1,Math.min(6,value));
+}
+function normalizePhotoSlots(list,count){
+  currentPhotoSlots=Math.max(1,Math.min(6,count));
+  let out=(list||[]).slice(0,currentPhotoSlots);
+  while(out.length<currentPhotoSlots) out.push({url:'',order:out.length+1,mime:'',empty:true});
+  if($('#photoSlots')) $('#photoSlots').value=String(currentPhotoSlots);
+  return out;
+}
+function saveLocalPhotos(){
+  if(currentProcedureId){
+    localStorage.setItem(photoStorageKey(),JSON.stringify(currentPhotos));
+    localStorage.setItem(photoSlotsKey(),String(currentPhotoSlots));
+  }
+}
+function setPhotoSlots(count){
+  currentPhotos=normalizePhotoSlots(currentPhotos,count);
+  saveLocalPhotos();
+  renderPhotos();
+  $('#saveStatus').textContent='Cantidad de espacios de fotos ajustada a '+currentPhotoSlots+'. Puede usar de 1 a 6 fotos.';
+}
+function renderPhotos(){
+  currentPhotos=normalizePhotoSlots(currentPhotos,currentPhotoSlots);
+  $('#photoGrid').innerHTML=currentPhotos.map((p,i)=>`
+    <div class="photo ${p.url?'':'empty'}">
+      <div class="photoActions">
+        <button data-photo-action="paste" data-photo-index="${i}">Pegar</button>
+        <button data-photo-action="file" data-photo-index="${i}">Archivo</button>
+        <button data-photo-action="copy" data-photo-index="${i}">Copiar</button>
+        <button data-photo-action="delete" data-photo-index="${i}">Eliminar</button>
+      </div>
+      <span class="badge">${i+1}</span>
+      ${p.url?`<img src="${p.url}" alt="Foto ${i+1}">`:'Pegue o cargue una foto aquí'}
+    </div>`).join('');
+}
+async function pastePhoto(index){
+  try{
+    let items=await navigator.clipboard.read();
+    for(let item of items){
+      let type=item.types.find(t=>t.startsWith('image/'));
+      if(type){
+        let blob=await item.getType(type);
+        let url=await blobToDataUrl(blob);
+        currentPhotos[index]={url,mime:type,order:index+1,local:true};
+        saveLocalPhotos();
+        renderPhotos();
+        $('#saveStatus').textContent='Foto pegada/reemplazada localmente. En producción quedará guardada con historial.';
+        return;
+      }
+    }
+    alert('No encontré una imagen en el portapapeles. Copie una imagen primero y vuelva a presionar Pegar.');
+  }catch(e){
+    alert('El navegador no permitió leer el portapapeles. Use copiar imagen y luego Pegar, o habilite permisos de portapapeles.');
+  }
+}
+async function copyPhoto(index){
+  let p=currentPhotos[index];
+  if(!p?.url) return;
+  try{
+    let blob=await fetch(p.url).then(r=>r.blob());
+    await navigator.clipboard.write([new ClipboardItem({[blob.type||'image/png']:blob})]);
+    $('#saveStatus').textContent='Foto copiada al portapapeles.';
+  }catch(e){
+    window.open(p.url,'_blank');
+    $('#saveStatus').textContent='Abrí la foto en otra pestaña para que pueda copiarla.';
+  }
+}
+function deletePhoto(index){
+  if(!confirm('¿Eliminar esta foto de la vista del informe?')) return;
+  currentPhotos[index]={url:'',order:index+1,mime:'',empty:true};
+  saveLocalPhotos();
+  renderPhotos();
+  $('#saveStatus').textContent='Foto eliminada de la vista local del informe.';
+}
+function choosePhotoFile(index){
+  let input=document.createElement('input');
+  input.type='file';
+  input.accept='image/*';
+  input.onchange=async()=>{
+    let file=input.files?.[0];
+    if(!file) return;
+    let url=await blobToDataUrl(file);
+    currentPhotos[index]={url,mime:file.type||'image/png',order:index+1,local:true,name:file.name};
+    saveLocalPhotos();
+    renderPhotos();
+    $('#saveStatus').textContent='Foto cargada desde archivo en el espacio '+(index+1)+'.';
+  };
+  input.click();
+}
+function blobToDataUrl(blob){
+  return new Promise((resolve,reject)=>{let r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(blob);});
+}
+function saveLocalCorrections(){
+  if(!currentProcedureId) return;
+  localStorage.setItem('gs-correction-'+currentProcedureId,JSON.stringify(collectCorrections()));
+  saveLocalPhotos();
+  saveDesignLayout();
+  $('#saveStatus').textContent='Corrección y diseño local guardados en este navegador. En producción irá a PostgreSQL con auditoría.';
+}
+function loadLocalCorrections(id){
+  try{return JSON.parse(localStorage.getItem('gs-correction-'+id)||'{}')}catch(e){return {}}
+}
+function resetLocalCorrections(){
+  if(!currentProcedureId) return;
+  localStorage.removeItem('gs-correction-'+currentProcedureId);
+  localStorage.removeItem(photoStorageKey());
+  localStorage.removeItem(photoSlotsKey());
+  $('#saveStatus').textContent='Corrección local eliminada. Se recargan los datos migrados.';
+  loadProcedure(currentProcedureId);
+}
+function loadComboOptions(){
+  document.querySelectorAll('select.comboManaged').forEach(sel=>{
+    try{
+      let extra=JSON.parse(localStorage.getItem('gs-combo-'+sel.id)||'[]');
+      extra.forEach(v=>{if(v && ![...sel.options].some(o=>o.value===v)) sel.add(new Option(v,v));});
+    }catch(e){}
+  });
+}
+function saveComboOptions(id){
+  let sel=$('#'+id);
+  let values=[...sel.options].map(o=>o.value).filter(Boolean);
+  localStorage.setItem('gs-combo-'+id,JSON.stringify(values));
+}
+function addComboOption(id){
+  comboEditorTarget=id;
+  $('#comboEditorTitle').textContent='Agregar opción a: '+comboLabel(id);
+  $('#comboEditorInput').value='';
+  $('#comboEditorPanel').classList.add('open');
+  setTimeout(()=>$('#comboEditorInput').focus(),50);
+}
+function confirmComboAdd(){
+  let id=comboEditorTarget;
+  let value=$('#comboEditorInput').value.trim();
+  if(!id || !value) return;
+  let sel=$('#'+id);
+  if(![...sel.options].some(o=>o.value===value)) sel.add(new Option(value,value));
+  sel.value=value;
+  saveComboOptions(id);
+  $('#saveStatus').textContent='Opción agregada a '+comboLabel(id)+': '+value;
+  closeComboEditor();
+}
+function closeComboEditor(){
+  $('#comboEditorPanel').classList.remove('open');
+  comboEditorTarget='';
+}
+function removeComboOption(id){
+  let sel=$('#'+id), value=sel.value;
+  if(!value) return;
+  if(!confirm('¿Quitar esta opción de '+comboLabel(id)+'?\\n'+value)) return;
+  [...sel.options].forEach((o,i)=>{if(o.value===value) sel.remove(i);});
+  saveComboOptions(id);
+  $('#saveStatus').textContent='Opción eliminada de '+comboLabel(id)+': '+value;
+}
+function comboLabel(id){
+  return ({requestingDoctor:'Médico solicitante',equipment:'Equipo',medication:'Medicación / sedación',anesthesiologist:'Anestesiólogo',indications:'Indicaciones'})[id]||id;
+}
+function openPrintPreview(){
+  saveDesignLayout();
+  let clone=document.querySelector('.form').cloneNode(true);
+  clone.querySelectorAll('.photoTools,.comboBtn,.procedureTitle').forEach(el=>el.remove());
+  clone.querySelectorAll('.photo.empty').forEach(el=>el.remove());
+  clone.querySelectorAll('input,textarea,select').forEach(el=>{
+    let span=document.createElement('span');
+    span.textContent=el.tagName==='SELECT' ? (el.options[el.selectedIndex]?.text||'') : el.value;
+    span.className=(el.className||'')+' printValue';
+    if(el.id) span.id=el.id;
+    span.style.whiteSpace='pre-wrap';
+    if(el.id==='codes') span.style.fontSize='9pt';
+    el.replaceWith(span);
+  });
+  $('#a4Preview').innerHTML='';
+  $('#a4Preview').appendChild(clone);
+  setTimeout(()=>{
+    let over=clone.scrollHeight>1123 || clone.scrollWidth>794;
+    let msg=document.querySelector('.previewToolbar span');
+    if(msg) msg.textContent=over?'Vista A4: el contenido se está pasando; reduzca fotos/texto/tamaños.':'Vista A4: tamaño correcto 794 × 1123 px.';
+  },50);
+  $('#printPreviewPanel').classList.add('open');
+}
+function closePrintPreview(){
+  $('#printPreviewPanel').classList.remove('open');
+}
+function printPreviewA4(){
+  document.body.classList.add('previewPrinting');
+  window.print();
+  setTimeout(()=>document.body.classList.remove('previewPrinting'),500);
+}
+function openBatchPanel(){
+  let total=currentRows.length;
+  let type=currentType||'todos los tipos';
+  let from=$('#dateFrom')?.value||'inicio';
+  let to=$('#dateTo')?.value||'hoy';
+  $('#batchSummary').textContent=`Consulta actual: ${total} procedimiento${total===1?'':'s'} · ${type} · desde ${from} hasta ${to}.`;
+  $('#batchList').innerHTML=currentRows.map((x,i)=>`<div><b>${i+1}. N° ${escapeHtml(x.procedureNumber||'—')}</b> · ${(x.date||'').slice(0,10)||'Sin fecha'} · ${escapeHtml((x.firstName||'')+' '+(x.lastName||''))} · ${escapeHtml(x.type||'')}<br><small>${escapeHtml(x.diagnosis||'')}</small></div>`).join('')||'<div>No hay procedimientos en el filtro actual.</div>';
+  $('#batchPanel').classList.add('open');
+}
+function closeBatchPanel(){
+  $('#batchPanel').classList.remove('open');
+}
+function openCurrentPdfFromBatch(){
+  closeBatchPanel();
+  if(currentProcedureId) openPrintPreview();
+}
+function printCurrentBatchList(){
+  let w=window.open('','_blank');
+  if(!w) return alert('El navegador bloqueó la ventana de impresión.');
+  w.document.write('<html><title>Listado de procedimientos</title><body><h2>Listado filtrado de procedimientos</h2>'+$('#batchList').innerHTML+'</body></html>');
+  w.document.close();
+  w.print();
+}
+Object.assign(window,{addComboOption,removeComboOption,confirmComboAdd,closeComboEditor,openPrintPreview,closePrintPreview,printPreviewA4,pastePhoto,copyPhoto,deletePhoto,choosePhotoFile,setPhotoSlots,openBatchPanel,closeBatchPanel,openCurrentPdfFromBatch,printCurrentBatchList,setListView,quickRange});
+async function openTemplates(){
+  $('#templatePanel').classList.add('open');
+  await loadTemplates();
+}
+function closeTemplates(){
+  $('#templatePanel').classList.remove('open');
+}
+async function loadTemplates(){
+  let tipo=currentType || ($('#ftype')?.value||'ENDOSCOPIA');
+  let q=$('#templateSearch')?.value||'';
+  let base=await fetch('/api/templates?tipo='+encodeURIComponent(tipo)+'&q='+encodeURIComponent(q)).then(r=>r.json());
+  let local=loadLocalTemplates(tipo);
+  let textFilter=q.trim().toLowerCase();
+  if(textFilter) local=local.filter(t=>((t.procedimiento||'')+' '+(t.plantilla||'')).toLowerCase().includes(textFilter));
+  currentTemplates=[...local.map(t=>({...t,local:true})),...base.map(t=>({...t,local:false}))];
+  selectedTemplateIndex=-1;
+  $('#templateList').innerHTML=currentTemplates.map((t,i)=>`<div class="templateRow ${i===0?'active':''}" onclick="selectTemplate(${i})"><b>${escapeHtml(t.procedimiento||'Sin título')}</b>${t.local?' <span style="color:#1477d4">(editable)</span>':''}<br><span>${escapeHtml((t.plantilla||'').slice(0,110))}</span></div>`).join('')||'<div class="templateRow">No hay plantillas</div>';
+  if(currentTemplates[0]) selectTemplate(0);
+}
+function selectTemplate(i){
+  document.querySelectorAll('.templateRow').forEach((r,n)=>r.classList.toggle('active',n===i));
+  let t=currentTemplates[i];
+  if(!t) return;
+  selectedTemplateIndex=i;
+  $('#templateTitle').value=t.procedimiento||'';
+  $('#templateText').value=t.plantilla||'';
+}
+function insertTemplate(mode){
+  let title=$('#templateTitle').value.trim();
+  let text=$('#templateText').value.trim();
+  if(mode==='replace') $('#reportText').value=text;
+  if(mode==='append') $('#reportText').value=($('#reportText').value.trim()+'\n'+text).trim();
+  if(mode==='diagnosis') $('#diagnosis').value=title || text;
+  $('#saveStatus').textContent='Plantilla insertada. Revise y guarde la corrección local si desea conservarla.';
+  closeTemplates();
+}
+function templateType(){
+  return currentType || ($('#ftype')?.value||'ENDOSCOPIA');
+}
+function templateKey(tipo=templateType()){
+  return 'gs-templates-'+tipo;
+}
+function loadLocalTemplates(tipo=templateType()){
+  try{return JSON.parse(localStorage.getItem(templateKey(tipo))||'[]')}catch(e){return []}
+}
+function saveLocalTemplates(list,tipo=templateType()){
+  localStorage.setItem(templateKey(tipo),JSON.stringify(list));
+}
+function newTemplate(){
+  selectedTemplateIndex=-1;
+  document.querySelectorAll('.templateRow').forEach(r=>r.classList.remove('active'));
+  $('#templateTitle').value='';
+  $('#templateText').value='';
+  $('#templateTitle').focus();
+}
+function saveTemplateEdit(){
+  let tipo=templateType();
+  let title=$('#templateTitle').value.trim();
+  let text=$('#templateText').value.trim();
+  if(!title && !text) return alert('Escriba un título o contenido para guardar la plantilla.');
+  let local=loadLocalTemplates(tipo);
+  let selected=currentTemplates[selectedTemplateIndex];
+  if(selected?.local){
+    let pos=local.findIndex(t=>t.id===selected.id);
+    if(pos>=0) local[pos]={...local[pos],procedimiento:title,plantilla:text,tipo};
+  }else{
+    local.unshift({id:'tpl-'+Date.now(),tipo,orden:0,procedimiento:title||'Sin título',plantilla:text});
+  }
+  saveLocalTemplates(local,tipo);
+  $('#saveStatus').textContent='Plantilla guardada localmente. En producción quedará en la base central para todos sus equipos.';
+  loadTemplates();
+}
+function deleteTemplate(){
+  let selected=currentTemplates[selectedTemplateIndex];
+  if(!selected) return;
+  if(!selected.local) return alert('Esta plantilla viene de la base migrada. Para proteger el original, primero guarde una versión editable y luego elimine esa copia si desea.');
+  if(!confirm('¿Eliminar esta plantilla editable?')) return;
+  let tipo=templateType();
+  let local=loadLocalTemplates(tipo).filter(t=>t.id!==selected.id);
+  saveLocalTemplates(local,tipo);
+  $('#saveStatus').textContent='Plantilla eliminada localmente.';
+  loadTemplates();
+}
+Object.assign(window,{openTemplates,closeTemplates,loadTemplates,selectTemplate,insertTemplate,newTemplate,saveTemplateEdit,deleteTemplate});
+function toggleDesignMode(){
+  designMode=!designMode;
+  document.body.classList.toggle('designActive',designMode);
+  markDesignItems();
+  $('#saveStatus').textContent=designMode?'Modo diseño activo solo para encabezado y columna de fotos. Los campos médicos quedan protegidos.':'Modo diseño desactivado.';
+}
+function setPhotoSize(v){
+  document.documentElement.style.setProperty('--photoH',v+'px');
+  localStorage.setItem('gs-photoH',v);
+}
+function setPhotoWidth(v){
+  document.documentElement.style.setProperty('--photoCol',v+'px');
+  localStorage.setItem('gs-photoCol',v);
+}
+function restorePhotoControls(){
+  let h=localStorage.getItem('gs-photoH')||185,w=localStorage.getItem('gs-photoCol')||230;
+  setPhotoSize(h);setPhotoWidth(w);
+  if($('#photoSize')) $('#photoSize').value=h;
+  if($('#photoWidth')) $('#photoWidth').value=w;
+}
+function markDesignItems(){
+  document.querySelectorAll('.designBox,.layoutEditable,#examTitle,.lineGrid,#reportText,#diagnosis,#biopsy,#codes,#emergency,#observations,.formPatient,.photos').forEach(el=>{
+    el.classList.remove('designBox','layoutEditable');
+    delete el.dataset.layout;
+    el.style.transform='';
+    el.style.width='';
+    el.style.height='';
+  });
+  document.querySelectorAll('.reportHeader,.formPatient,.photos').forEach((el,i)=>{
+    el.classList.add('layoutEditable');
+    if(!el.dataset.layout) el.dataset.layout='campo-'+i;
+  });
+}
+function applyDesignLayout(){
+  document.querySelectorAll('[data-layout]').forEach(el=>{
+    try{
+      let saved=JSON.parse(localStorage.getItem('gs-layout-'+el.dataset.layout)||'{}');
+      if(saved.x||saved.y) el.style.transform=`translate(${saved.x||0}px,${saved.y||0}px)`;
+      if(saved.w) el.style.width=saved.w;
+      if(saved.h) el.style.height=saved.h;
+    }catch(e){}
+  });
+}
+function saveDesignLayout(){
+  document.querySelectorAll('[data-layout]').forEach(el=>{
+    let old={};
+    try{old=JSON.parse(localStorage.getItem('gs-layout-'+el.dataset.layout)||'{}')}catch(err){}
+    localStorage.setItem('gs-layout-'+el.dataset.layout,JSON.stringify({...old,w:el.style.width||'',h:el.style.height||''}));
+  });
+}
+document.addEventListener('pointerdown',e=>{
+  if(!designMode) return;
+  let el=e.target.closest('.designBox');
+  if(!el || ['INPUT','TEXTAREA','SELECT','OPTION'].includes(e.target.tagName)) return;
+  let saved={};
+  try{saved=JSON.parse(localStorage.getItem('gs-layout-'+el.dataset.layout)||'{}')}catch(err){}
+  dragState={el,startX:e.clientX,startY:e.clientY,x:saved.x||0,y:saved.y||0};
+  el.setPointerCapture?.(e.pointerId);
+});
+document.addEventListener('pointermove',e=>{
+  if(!dragState) return;
+  let x=dragState.x+e.clientX-dragState.startX,y=dragState.y+e.clientY-dragState.startY;
+  dragState.el.style.transform=`translate(${x}px,${y}px)`;
+});
+document.addEventListener('pointerup',e=>{
+  if(!dragState) return;
+  let el=dragState.el, m=(el.style.transform||'').match(/translate\(([-0-9.]+)px,\s*([-0-9.]+)px\)/);
+  let old={};
+  try{old=JSON.parse(localStorage.getItem('gs-layout-'+el.dataset.layout)||'{}')}catch(err){}
+  let data={...old,x:m?Number(m[1]):0,y:m?Number(m[2]):0,w:el.style.width,h:el.style.height};
+  localStorage.setItem('gs-layout-'+el.dataset.layout,JSON.stringify(data));
+  dragState=null;
+});
+$('#q')?.addEventListener('keydown',e=>{if(e.key==='Enter')loadProcedures()});
+['dateFrom','dateTo','sortBy'].forEach(id=>$('#'+id)?.addEventListener('change',loadProcedures));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeTemplates()});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&document.activeElement?.id==='templateSearch')loadTemplates()});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&document.activeElement?.id==='comboEditorInput')confirmComboAdd()});
+document.addEventListener('click',e=>{
+  let btn=e.target.closest('[data-photo-action]');
+  if(!btn) return;
+  e.preventDefault();
+  let index=Number(btn.dataset.photoIndex||0);
+  if(btn.dataset.photoAction==='paste') pastePhoto(index);
+  if(btn.dataset.photoAction==='file') choosePhotoFile(index);
+  if(btn.dataset.photoAction==='copy') copyPhoto(index);
+  if(btn.dataset.photoAction==='delete') deletePhoto(index);
+});
+document.addEventListener('click',e=>{
+  let btn=e.target.closest('[data-template-action]');
+  if(!btn) return;
+  e.preventDefault();
+  let action=btn.dataset.templateAction;
+  if(action==='open') openTemplates();
+  if(action==='search') loadTemplates();
+  if(action==='replace') insertTemplate('replace');
+  if(action==='append') insertTemplate('append');
+  if(action==='diagnosis') insertTemplate('diagnosis');
+  if(action==='new') newTemplate();
+  if(action==='save') saveTemplateEdit();
+  if(action==='delete') deleteTemplate();
+  if(action==='close') closeTemplates();
+});
+document.addEventListener('blur',e=>{
+  let cell=e.target.closest?.('.procedureTable [contenteditable][data-field]');
+  if(!cell) return;
+  let tr=cell.closest('tr');
+  let row=currentRows.find(r=>r.id===tr.dataset.id);
+  if(!row) return;
+  row[cell.dataset.field]=cell.textContent.trim();
+  if(row.id===currentProcedureId){
+    if(cell.dataset.field==='firstName') $('#fname').value=row.firstName;
+    if(cell.dataset.field==='lastName') $('#flast').value=row.lastName;
+    if(cell.dataset.field==='history') $('#fhistory').value=row.history;
+    if(cell.dataset.field==='date') $('#fdate').value=row.date;
+    if(cell.dataset.field==='type') $('#ftype').value=row.type;
+    if(cell.dataset.field==='diagnosis') $('#diagnosis').value=row.diagnosis;
+  }
+},true);
+loadComboOptions();
+restorePhotoControls();
+dashboard();
+</script>
+</body>
+</html>
