@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Buscador Alberto</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<style>
+:root{--blue:#173b67;--blue2:#23588f;--bg:#f3f6fa;--line:#dce4ed;--ink:#182433;--muted:#5b6b7b;--green:#146c43}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{background:linear-gradient(135deg,var(--blue),var(--blue2));color:white;padding:25px 18px}header h1{margin:0;font-size:29px}header p{margin:6px 0 0;opacity:.9}
+main{max-width:1050px;margin:18px auto;padding:0 14px}.card{background:white;border:1px solid var(--line);border-radius:15px;padding:17px;margin-bottom:15px;box-shadow:0 3px 14px #183b6710}
+.controls{display:flex;gap:9px;flex-wrap:wrap}button,.filebtn,.openbtn{border:0;border-radius:10px;padding:11px 15px;font-weight:700;font-size:15px;cursor:pointer;background:var(--blue);color:white;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+button.secondary{background:#647586}input[type=file]{display:none}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}.wide{grid-column:1/-1}
+label.field{font-size:13px;font-weight:700;color:var(--muted)}input[type=search],input[type=date]{width:100%;border:1px solid #cbd6e2;border-radius:9px;padding:11px;font-size:16px;margin-top:5px;background:white}
+.status{margin-top:13px;color:var(--muted);font-size:14px}.tip{font-size:13px;color:var(--muted);margin-top:9px}.result{padding:16px 0;border-top:1px solid var(--line)}.result:first-child{border-top:0}.title{font-size:18px;font-weight:800;color:var(--blue)}.path{font-size:13px;color:var(--muted);margin-top:4px;overflow-wrap:anywhere}
+.meta{display:flex;gap:7px;flex-wrap:wrap;margin:9px 0}.badge{font-size:12px;background:#eaf1f8;color:#274765;border-radius:999px;padding:4px 8px}.badge.ok{background:#e5f5ec;color:var(--green)}.badge.warn{background:#fff1dc;color:#8b5700}
+.summary{line-height:1.48;font-size:15px}.actions{margin-top:11px}.openbtn{background:var(--green);padding:8px 12px;font-size:14px}.empty{text-align:center;color:var(--muted);padding:22px}.note{font-size:14px;line-height:1.5}.device{font-weight:800;color:var(--blue)}mark{background:#fff0a6;border-radius:3px;padding:0 1px}
+@media(max-width:650px){header h1{font-size:25px}.grid{grid-template-columns:1fr}.wide{grid-column:auto}button,.filebtn{flex:1 1 100%}}
+</style>
+</head>
+<body>
+<header><h1>Buscador Alberto</h1><p>Textos y PDF de iCloud · iMac, iPhone e iPad</p></header>
+<main>
+ <section class="card">
+  <div class="controls">
+   <button id="chooseFolderBtn">Seleccionar carpeta completa</button>
+   <label class="filebtn" for="filePicker">Seleccionar archivos</label><input id="filePicker" type="file" multiple accept=".pdf,.txt,.md,.csv,.html,.htm,.xml,.json,.rtf,text/*,application/pdf">
+   <button id="clearBtn" class="secondary">Borrar índice</button>
+  </div>
+  <div class="grid">
+   <label class="field wide">Búsqueda general<input id="general" type="search" placeholder="Ej.: permeabilidad intestinal microbiota"></label>
+   <label class="field">Tema<input id="topic" type="search" placeholder="Ej.: hipertensión portal"></label>
+   <label class="field">Título o libro<input id="titlebook" type="search" placeholder="Título, autor o nombre del libro"></label>
+   <label class="field">Enfermedad o diagnóstico<input id="disease" type="search" placeholder="Ej.: cirrosis, Crohn"></label>
+   <label class="field">Síntomas<input id="symptoms" type="search" placeholder="Ej.: melena dolor abdominal"></label>
+   <label class="field">Tratamiento<input id="treatment" type="search" placeholder="Ej.: rifaximina carvedilol"></label>
+   <label class="field">Fecha desde<input id="dateFrom" type="date"></label>
+   <label class="field">Fecha hasta<input id="dateTo" type="date"></label>
+  </div>
+  <div class="tip">Los campos se combinan: el resultado debe cumplir todas las variables escritas. Las palabras dentro de cada campo se buscan de forma conjunta.</div>
+  <div id="status" class="status">Seleccione una carpeta o varios archivos.</div>
+ </section>
+ <section class="card"><div id="results"><div class="empty">Todavía no hay documentos indexados.</div></div></section>
+ <section class="card note">
+  <div><span class="device">iMac:</span> abra este archivo en Chrome o Edge y pulse “Seleccionar carpeta completa”. Puede escoger la carpeta principal que contenga Medicina, Prensa, Pacientes, Libros y las demás subcarpetas.</div><br>
+  <div><span class="device">iPhone/iPad:</span> pulse “Seleccionar archivos” y elija los documentos en la app Archivos.</div><br>
+  <div><strong>Guardado permanente:</strong> el índice y una copia local de los documentos seleccionados se guardan únicamente dentro de esta aplicación en su dispositivo. Al cerrar y volver a abrir, el índice se restaura automáticamente. Chrome y el icono de inicio mantienen índices separados.</div><br>
+  <div><strong>Privacidad:</strong> los documentos se procesan en su navegador y no se envían a Internet. Un PDF escaneado sin OCR solo podrá buscarse por nombre; aparecerá señalado.</div>
+ </section>
+</main>
+<script>
+if(window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+const $=id=>document.getElementById(id), fields=['general','topic','titlebook','disease','symptoms','treatment'];
+const chooseFolderBtn=$('chooseFolderBtn'),filePicker=$('filePicker'),statusEl=$('status'),resultsEl=$('results');
+let index=[]; const TEXT_EXT=new Set(['txt','md','csv','json','html','htm','xml','log','rtf','js','css','py','sql']);
+const DB_NAME='BuscadorAlbertoDB', DB_STORE='documents';
+function openDb(){return new Promise((resolve,reject)=>{const req=indexedDB.open(DB_NAME,1);req.onupgradeneeded=()=>{const db=req.result;if(!db.objectStoreNames.contains(DB_STORE))db.createObjectStore(DB_STORE,{keyPath:'id'})};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
+async function putStored(record){const db=await openDb();return new Promise((resolve,reject)=>{const tx=db.transaction(DB_STORE,'readwrite');tx.objectStore(DB_STORE).put(record);tx.oncomplete=()=>resolve(true);tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error)})}
+async function saveStored(doc,file){
+ const base={id:doc.id,name:doc.name,path:doc.path,ext:doc.ext,text:doc.text,pages:doc.pages,error:doc.error,size:doc.size,modified:doc.modified?doc.modified.getTime():0};
+ try{await putStored({...base,blob:file});return true}catch(e){
+  try{await putStored({...base,blob:null,error:(doc.error?doc.error+' · ':'')+'Documento demasiado grande: se guardó el índice, no la copia'});return false}catch(_){return false}
+ }
+}
+async function getStored(){const db=await openDb();return new Promise((resolve,reject)=>{const tx=db.transaction(DB_STORE,'readonly'),req=tx.objectStore(DB_STORE).getAll();req.onsuccess=()=>resolve(req.result||[]);req.onerror=()=>reject(req.error)})}
+async function clearStored(){const db=await openDb();return new Promise((resolve,reject)=>{const tx=db.transaction(DB_STORE,'readwrite');tx.objectStore(DB_STORE).clear();tx.oncomplete=()=>resolve();tx.onerror=()=>reject(tx.error)})}
+async function restoreStored(){
+ statusEl.textContent='Restaurando índice guardado…';
+ try{const rows=await getStored();index=rows.map(r=>({...r,modified:r.modified?new Date(r.modified):null,url:r.blob?URL.createObjectURL(r.blob):''}));render();if(rows.length)statusEl.textContent=`${rows.length} archivos restaurados del índice guardado.`;else statusEl.textContent='Seleccione una carpeta o varios archivos.'}
+ catch(e){statusEl.textContent='No se pudo restaurar el índice guardado: '+e.message}
+}
+function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function extOf(n){const i=n.lastIndexOf('.');return i<0?'':n.slice(i+1).toLowerCase()}
+function clean(s){return String(s||'').replace(/<[^>]+>/g,' ').replace(/\\[a-z]+\d* ?/gi,' ').replace(/[{}]/g,' ').replace(/\s+/g,' ').trim()}
+function normalize(s){return clean(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
+function terms(s){return normalize(s).match(/"[^"]+"|\S+/g)?.map(x=>x.replace(/^"|"$/g,''))||[]}
+async function readPdf(file){
+ if(!window.pdfjsLib) return {text:'',error:'No se cargó el lector PDF'};
+ try{const data=await file.arrayBuffer(),pdf=await pdfjsLib.getDocument({data}).promise;let out='';
+  for(let p=1;p<=pdf.numPages;p++){const page=await pdf.getPage(p),content=await page.getTextContent();out+=' '+content.items.map(x=>x.str).join(' ');if(p%10===0)statusEl.textContent=`Leyendo ${file.name}: página ${p} de ${pdf.numPages}`}
+  return {text:clean(out),pages:pdf.numPages};
+ }catch(e){return {text:'',error:e.message}}
+}
+async function addFile(file,pathOverride=''){
+ const ext=extOf(file.name);let text='',pages=0,error='';
+ try{if(ext==='pdf'){const r=await readPdf(file);text=r.text;pages=r.pages||0;error=r.error||''}else if(TEXT_EXT.has(ext)||(file.type||'').startsWith('text/')){if(file.size<=20_000_000)text=clean(await file.text())}}
+ catch(e){error=e.message}
+ const modified=file.lastModified?new Date(file.lastModified):null,path=pathOverride||file.webkitRelativePath||file.name;
+ const id=`${path}|${file.size}|${file.lastModified||0}`,doc={id,name:file.name,path,ext,text,pages,error,size:file.size,modified,url:URL.createObjectURL(file)};
+ const old=index.findIndex(x=>x.id===id);if(old>=0){if(index[old].url)URL.revokeObjectURL(index[old].url);index[old]=doc}else index.push(doc);
+ await saveStored(doc,file);
+}
+async function walk(dirHandle,base=''){
+ for await(const [name,handle] of dirHandle.entries()){const path=base?base+'/'+name:name;
+  if(handle.kind==='directory')await walk(handle,path);else{await addFile(await handle.getFile(),path);statusEl.textContent=`Indexando… ${index.length} archivos`}}
+}
+function allCriteria(){return fields.map(id=>terms($(id).value)).filter(a=>a.length)}
+function matches(d){const hay=normalize(`${d.name} ${d.path} ${d.text}`);if(!allCriteria().every(group=>group.every(t=>hay.includes(t))))return false;
+ const from=$('dateFrom').value,to=$('dateTo').value,day=d.modified?d.modified.toISOString().slice(0,10):'';return !(from&&day&&day<from)&&!(to&&day&&day>to)}
+function summary(d){
+ if(!d.text)return d.ext==='pdf'?'PDF sin texto reconocible: necesita OCR para buscar dentro del contenido.':'Este archivo se localizó por su nombre o ubicación; no contiene texto extraíble.';
+ const wanted=allCriteria().flat(),low=normalize(d.text);let pos=-1;for(const t of wanted){const p=low.indexOf(t);if(p>=0&&(pos<0||p<pos))pos=p}
+ const start=Math.max(0,(pos<0?0:pos)-160),part=d.text.slice(start,start+600).trim();const sentences=part.match(/[^.!?]+[.!?]+/g);
+ return clean(sentences&&sentences.length?sentences.slice(0,3).join(' '):part.slice(0,420))+(part.length>420?'…':'');
+}
+function hi(s){const ts=allCriteria().flat().sort((a,b)=>b.length-a.length);let out=esc(s);for(const t of ts){if(t.length<2)continue;const safe=t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');out=out.replace(new RegExp(`(${safe})`,'ig'),'<mark>$1</mark>')}return out}
+function render(){
+ if(!index.length){resultsEl.innerHTML='<div class="empty">Todavía no hay documentos indexados.</div>';return}
+ const found=index.filter(matches);statusEl.textContent=`${found.length} resultado(s) de ${index.length} archivos indexados.`;
+ if(!found.length){resultsEl.innerHTML='<div class="empty">No se encontraron documentos que cumplan todas las variables.</div>';return}
+ resultsEl.innerHTML=found.slice(0,300).map(d=>`<article class="result"><div class="title">${hi(d.name)}</div><div class="path">${hi(d.path)}</div><div class="meta"><span class="badge">${esc((d.ext||'archivo').toUpperCase())}</span>${d.modified?`<span class="badge">${d.modified.toLocaleDateString('es-EC')}</span>`:''}${d.pages?`<span class="badge">${d.pages} páginas</span>`:''}<span class="badge ${d.text?'ok':'warn'}">${d.text?'contenido indexado':'solo nombre / requiere OCR'}</span></div><div class="summary"><strong>Resumen:</strong> ${hi(summary(d))}</div><div class="actions"><a class="openbtn" href="${d.url}" target="_blank" rel="noopener">Abrir documento</a></div></article>`).join('')
+}
+chooseFolderBtn.addEventListener('click',async()=>{if(!window.showDirectoryPicker){alert('Para seleccionar carpetas completas, abra este archivo en Chrome o Edge en su iMac.');return}try{const dir=await window.showDirectoryPicker({mode:'read'});statusEl.textContent='Indexando y guardando carpeta…';resultsEl.innerHTML='<div class="empty">Leyendo archivos y PDF…</div>';await walk(dir);render();statusEl.textContent=`${index.length} archivos indexados y guardados.`}catch(e){if(e.name!=='AbortError')alert('No se pudo leer la carpeta: '+e.message)}});
+filePicker.addEventListener('change',async e=>{const fs=[...e.target.files];if(!fs.length)return;statusEl.textContent='Indexando y guardando archivos…';for(const f of fs){await addFile(f);statusEl.textContent=`Indexando y guardando… ${index.length} archivos`}render();statusEl.textContent=`${index.length} archivos indexados y guardados.`;filePicker.value=''});
+$('clearBtn').addEventListener('click',async()=>{if(!confirm('¿Borrar permanentemente todo el índice guardado en este dispositivo?'))return;index.forEach(x=>{if(x.url)URL.revokeObjectURL(x.url)});index=[];await clearStored();fields.forEach(id=>$(id).value='');$('dateFrom').value=$('dateTo').value='';statusEl.textContent='Índice guardado borrado. Seleccione nuevamente sus archivos.';render()});
+[...fields,'dateFrom','dateTo'].forEach(id=>$(id).addEventListener('input',render));
+navigator.storage?.persist?.().catch(()=>{});
+restoreStored();
+</script>
+</body></html>
